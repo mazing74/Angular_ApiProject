@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <div class="row g-4">
+    @for (p of filteredProducts; track p.id; let i = $index) {
+      <div class="col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          <img
+            class="card-img-top img-fluid p-2"
+            [src]="p.thumbnail"
+            alt="product image"
+            style="height: 200px; object-fit: cover"
+            appZoomAndDarkMode
+          />
+
+          <p class="badge bg-secondary w-fit">
+            {{ p.category }}
+          </p>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ p.title }}</h5>
+
+            <p class="card-text text-muted small">
+              {{ p.description | titlecase }}
+            </p>
+
+            <div class="mt-auto">
+              <p class="fw-bold text-success">{{ p.price | currency: 'EUR' }}</p>
+              <p class="small">⭐ {{ p.rating }}</p>
+              @switch (p.stock) {
+                @case (0) {
+                  <p class="text-danger">Out Of Stock</p>
+                }
+                @case (1) {
+                  <p class="text-warning">Last Item</p>
+                }
+                @default {
+                  <span class="badge stock">
+                    {{ p.stock }}
+                  </span>
+                }
+              }
+              <app-dynamic-buttons
+                [stock]="p.stock"
+                [title]="titleOfButton"
+                (btnClick)="buyProduct(1, p.price); decreaseQuantity(i)"
+              ></app-dynamic-buttons>
+              <!-- <button
+                (click)="buyProduct(1, p.price)"
+                (click)="decreaseQuantity(i)"
+              >
+              </button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <h2>List Is Not Available</h2>
+    }
+  </div>
+</div>

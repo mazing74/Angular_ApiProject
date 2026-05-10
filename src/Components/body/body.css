@@ -1,0 +1,90 @@
+body {
+  background-color: #f5f7fb;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: #fff;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+.badge {
+  position: absolute;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  color: #fff;
+}
+.card img {
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 8px;
+}
+.stock {
+  top: 10px;
+  right: 10px;
+  background: #28a745;
+}
+
+.stock.low {
+  background: #ffc107;
+  color: #000;
+}
+.card-text {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+
+.text-success {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.card .small {
+  color: #f39c12;
+  font-weight: 500;
+}
+
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .card-title {
+    font-size: 14px;
+  }
+
+  .card-text {
+    font-size: 12px;
+  }
+}

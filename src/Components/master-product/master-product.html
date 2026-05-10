@@ -1,0 +1,9 @@
+<select class="form-select" [(ngModel)]="selectedCategory">
+  <option value="all">All</option>
+  <option value="fragrances">Fragrances</option>
+  <option value="furniture">Furniture</option>
+  <option value="groceries">Groceries</option>
+</select>
+<h2 class="text-success">Total Price :{{ totalparent | currency: 'EUR' }}</h2>
+
+<app-body [reciveCatName]="selectedCategory" (total)="recivedTotalPrice($event)"></app-body>

@@ -1,0 +1,10 @@
+<div class="slider">
+  <img [src]="storeData.images[currentIndex]" alt="" />
+
+  <div>
+    <button (click)="prev()">⬅️ Prev</button>
+    <button (click)="next()">Next ➡️</button>
+    <button (click)="start()">Start</button>
+    <button (click)="stop()">⏹ Stop</button>
+  </div>
+</div>
