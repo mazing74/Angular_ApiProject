@@ -1,45 +1,38 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <a class="navbar-brand" href="#">Navbar</a>
-  <button
-    class="navbar-toggler"
-    type="button"
-    data-toggle="collapse"
-    data-target="#navbarNavDropdown"
-    aria-controls="navbarNavDropdown"
-    aria-expanded="false"
-    aria-label="Toggle navigation"
-    appDarkMode
-  >
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarNavDropdown">
-    <ul class="navbar-nav">
-      <li class="nav-item active">
-        <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#">Features</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#">Pricing</a>
-      </li>
-      <li class="nav-item dropdown">
-        <a
-          class="nav-link dropdown-toggle"
-          href="#"
-          id="navbarDropdownMenuLink"
-          data-toggle="dropdown"
-          aria-haspopup="true"
-          aria-expanded="false"
-        >
-          Dropdown link
-        </a>
-        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-          <a class="dropdown-item" href="#">Action</a>
-          <a class="dropdown-item" href="#">Another action</a>
-          <a class="dropdown-item" href="#">Something else here</a>
+<nav class="navbar navbar-expand-lg storefront-nav">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/"><span class="brand-mark">N</span>Nexora Gear</a>
+    <div class="navbar-nav me-auto ms-lg-4">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a class="nav-link" routerLink="/store" routerLinkActive="active">Store</a>
+    </div>
+    <div class="navbar-nav align-items-center gap-2">
+      <button class="icon-button theme-toggle" type="button" (click)="theme.toggle()" [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+        @if (theme.theme() === 'dark') {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V2m0 20v-2M4 12H2m20 0h-2M5.64 5.64 4.22 4.22m15.56 15.56-1.42-1.42m0-12.72 1.42-1.42M4.22 19.78l1.42-1.42" /><circle cx="12" cy="12" r="4" /></svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5Z" /></svg>
+        }
+      </button>
+      @if (auth.currentUser()) {
+        <a class="icon-button" routerLink="/wishlist" aria-label="Open wishlist">&#9825;</a>
+      }
+      <a class="icon-button cart-icon" routerLink="/cart" aria-label="Open cart">&#128722;<span>{{ cart.count$ | async }}</span></a>
+      @if (auth.currentUser()) {
+        <div class="menu-wrap" (click)="$event.stopPropagation()">
+          <button class="avatar" (click)="toggleAccount($event)">{{ initials }}</button>
+          @if (accountOpen) {
+            <div class="mini-menu account-menu">
+              <a routerLink="/profile/details" (click)="accountOpen = false">Profile</a>
+              @if (auth.hasRole('Admin')) { <a routerLink="/admin" (click)="accountOpen = false">Dashboard</a> }
+              @if (auth.hasRole('Seller')) { <a routerLink="/seller" (click)="accountOpen = false">Dashboard</a> }
+              <button (click)="logout()">Log out</button>
+            </div>
+          }
         </div>
-      </li>
-    </ul>
+      } @else {
+        <a class="btn auth-login btn-sm rounded-pill px-3" routerLink="/auth/login">Login</a>
+        <a class="btn auth-signup btn-sm rounded-pill px-3" routerLink="/auth/register">Sign up</a>
+      }
+    </div>
   </div>
 </nav>

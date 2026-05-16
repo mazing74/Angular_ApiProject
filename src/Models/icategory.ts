@@ -1,5 +1,4 @@
-export interface Icategory {
+import { CategoryDto } from '../app/core/api.models';
 
-  id: number;
-  name: string;
-}
+/** @deprecated Prefer CategoryDto from app/core/api.models. */
+export type Icategory = Pick<CategoryDto, 'id' | 'name'>;

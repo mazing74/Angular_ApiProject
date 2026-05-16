@@ -1,11 +1,4 @@
-export interface Iproducts {
-  id: number;
-  title: string;
-  description: string;
-  price: number;
-  category: string;
-  thumbnail: string;
-  rating: number;
-  stock: number;
-  discountPercentage?: number;
-}
+import { Product } from '../app/core/models';
+
+/** @deprecated Prefer Product from app/core/models. */
+export type Iproducts = Product;
